@@ -1,0 +1,101 @@
+<nav class="navbar bg-dark border-bottom border-body navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+  <div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <!-- Public Links -->
+        <li class="nav-item">
+          <%= link_to "Home", root_path, class:"nav-link" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to "Search", search_path, class:"nav-link" %>
+        </li>
+        <li class="nav-item">
+          <%= link_to "About", about_path, class:"nav-link" %>
+        </li>
+        <li class="hav-item">
+          <%= link_to "Latest Quotes", quotes_path, class:"nav-link" %>
+        </li>
+
+        <!-- Sign Up link: -->
+        <% if !logged_in? %>
+          <li class="nav-item">
+          <li><%= link_to 'Sign Up', new_user_path, class:"nav-link" %></li>
+          </li>
+        <% end %>
+
+        <!-- Sign In link: -->
+        <% if !logged_in? %>
+          <li class="nav-item">
+          <li><%= link_to 'Sign In', login_path, class:"nav-link" %></li>
+          </li>
+        <% end %>
+
+        <!-- Sign Out link: -->
+        <% if logged_in? %>
+          <li class="nav-item">
+          <%= button_to "Sign Out", logout_path, method: :delete, class:"btn btn-link nav-link" %>
+          </li>
+        <% end %>
+
+        <!-- User / Admin Drop-down -->
+        <% if logged_in? %>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              User
+            </a>
+            <ul class="dropdown-menu">
+              <% if is_administrator? %>
+                <!-- if administrator, go to admin home -->
+                <li><%= link_to "My Account", adminhome_path, class:"dropdown-item" %></li>
+              <% else %>
+                <!-- if normal user, go to user home page -->
+                <li><%= link_to "My Account", userhome_path, class: "dropdown-item" %></li>
+              <% end %>
+              <!-- show user quotes -->
+              <li><%= link_to "My Quotes", your_quotes_path, class:"dropdown-item" %></li>
+              <li><hr class="dropdown-divider"></li>
+              <!-- add a new quote -->
+              <li><%= link_to "Add New Quote", new_quote_path, class:"dropdown-item" %></li>
+            </ul>
+          </li>
+        <% end %>
+
+        <!-- Admin Drop-down -->
+        <% if logged_in? && is_administrator? %>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Admin
+            </a>
+            <ul class="dropdown-menu">
+              <!-- admin home -->
+              <li><%= link_to "Admin Home", admin_path, class:"dropdown-item" %></li>
+              <!-- manage users -->
+              <li><%= link_to 'Manage Users', users_path, class:"dropdown-item" %></li>
+              <li><hr class="dropdown-divider"></li>
+              
+              <!-- philosopher management -->
+              <li><%= link_to "Add Philosopher", new_philosopher_path, class:"dropdown-item" %></li>
+              <li><%= link_to "View Philosophers", philosophers_path, class:"dropdown-item" %></li>
+              <li><hr class="dropdown-divider"></li>
+              
+              <!-- category management -->
+              <li><%= link_to "Add Category", new_category_path, class:"dropdown-item" %></li>
+              <li><%= link_to "View Categories", categories_path, class:"dropdown-item" %></li>
+              <li><hr class="dropdown-divider"></li>
+              
+              <!-- quote category managment -->
+              <li><%= link_to "Add Quote Category", new_quote_category_path, class:"dropdown-item" %></li>
+              <li><%= link_to "View Quote Categories", quote_categories_path, class:"dropdown-item" %></li>
+            </ul>
+          </li>
+        <% end %>
+
+      </ul>
+    </div>
+  </div>
+</nav>

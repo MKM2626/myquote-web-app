@@ -1,0 +1,28 @@
+<!-- display notices as card / block, with close button -->
+<% flash.each do |key, message| %>
+  <%# Map Rails flash types to Bootstrap classes %>
+  <% bootstrap_class = case key.to_sym
+       when :notice then "alert-success"
+       when :alert then "alert-warning"
+       when :error then "alert-danger"
+       else "alert-info"
+     end %>
+
+  <div class="alert <%= bootstrap_class %> alert-dismissible fade show" role="alert">
+    <%= message %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% end %>
+
+<!-- display selectedphilospher info -->
+<%= render @philosopher %>
+
+<!-- action buttons -->
+<div class="d-flex gap-2 mt-2">
+  <!-- edit -->
+  <%= link_to "Edit this Philosopher", edit_philosopher_path(@philosopher), class: "btn btn-warning" %>
+  <!-- back -->
+  <%= link_to "Back to Philosophers", philosophers_path, class: "btn btn-secondary" %>
+  <!-- delete -->
+  <%= button_to "Delete this Philosopher", @philosopher, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
+</div>

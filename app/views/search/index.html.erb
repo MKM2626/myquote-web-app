@@ -1,0 +1,58 @@
+<!-- header -->
+<h3>Search for quotes</h3>
+
+<!-- search form -->
+<%= form_tag search_path, method: :get do %>
+  <!-- Keyword/Philosopher search -->
+  <div class="form-group mb-2">
+    <%= text_field_tag :keyword_query, params[:keyword_query], placeholder: "Enter a keyword or philosopher", class: "form-control" %>
+  </div>
+
+  <!-- Category filter -->
+  <div class="form-group mb-2">
+    <%= select_tag :category_id,
+      options_from_collection_for_select(Category.all, :id, :category, params[:category_id]),
+      include_blank: "Select a Category",
+      class: "form-control" %>
+  </div>
+
+  <!-- submit button -->
+  <%= submit_tag "Search Quotes", class: "btn btn-primary" %>
+<% end %>
+
+<hr />
+
+<!-- Results -->
+<% if params[:keyword_query].present? || params[:category_id].present? %>
+  <% if @quotematch.present? %>
+    <!-- if matching quotes exist -->
+    <h4 class="pt-3">Results:</h4>
+
+    <!-- loops through each matched quote -->
+    <% @quotematch.each do |quote| %>
+      <div class="card mb-3">
+        <div class="card-body">
+          <!-- quote text -->
+          <h5 class="card-title text-primary">"<%= quote.quote %>"</h5>
+          
+          <!-- philosopher attributes -->
+          <p class="card-text">
+            <em>— 
+              <%= quote.philosopher.present? ? "#{quote.philosopher.fname} #{quote.philosopher.lname}" : "Unknown" %>
+            </em>
+      
+          </p>
+
+          <!-- optional comment attached to the quote -->
+          <% if quote.comment.present? %>
+            <p class="card-text text-muted">Comment: <%= quote.comment %></p>
+          <% end %>
+          <!-- link to full quote -->
+          <%= link_to "Read full quote", quote_path(quote), class: "btn btn-primary" %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <p>No matching quotes found.</p>
+  <% end %>
+<% end %>

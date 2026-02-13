@@ -1,0 +1,20 @@
+<!-- Heading -->
+<h4 style="padding-top:10px;">
+  <% if logged_in? && is_administrator? %>
+    Add a new account
+  <% else %>
+    Sign up for an account - it's free!
+  <% end %>
+</h4>
+
+<!-- Render the user form partial -->
+<%= render "form", user: @user %>
+
+<br>
+<!-- If user logged in, and admin, shows a back button -->
+<% if logged_in? && is_administrator? %>
+  <div>
+    <!-- Goes back to manage users-->
+    <%= link_to "Back to users", users_path(@user), class: "btn btn-secondary" %>
+  </div>
+<% end %>

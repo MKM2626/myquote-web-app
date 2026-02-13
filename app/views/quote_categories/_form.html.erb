@@ -1,0 +1,43 @@
+<%= form_with(model: quote_category) do |form| %>
+  <% if quote_category.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(quote_category.errors.count, "error") %> prohibited this quote_category from being saved:</h2>
+
+      <ul>
+        <% quote_category.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- show current associations -->
+  <div class="mb-2">
+    <strong>Category Name:</strong> <%= quote_category.category&.category || "N/A" %><br>
+    <strong>Quote Text:</strong> <%= quote_category.quote&.quote || "N/A" %><br>
+    <strong>User:</strong> <%= quote_category.quote&.user.present? ? "#{quote_category.quote.user.fname} #{quote_category.quote.user.lname}" : "N/A" %><br>
+    <strong>User ID:</strong> <%= quote_category.quote&.user&.id || "N/A" %>
+  </div>
+
+  <!-- editable only IDs for category and quote -->
+  <div class="mb-2">
+    <%= form.label :category_id, "Category ID", style: "display: block" %>
+    <%= form.number_field :category_id, class: "form-control" %>
+  </div>
+
+  <div class="mb-2">
+    <%= form.label :quote_id, "Quote ID", style: "display: block" %>
+    <%= form.number_field :quote_id, class: "form-control" %>
+  </div>
+
+  <!-- submit button -->
+  <div class="d-flex gap-2">
+    <% if quote_category.new_record? %>
+      <%= form.submit "Save Quote Category", class: "btn btn-primary" %>
+    <% else %>
+      <%= form.submit "Update Quote Category", class: "btn btn-primary" %>
+    <% end %>
+
+    
+  </div>
+<% end %>

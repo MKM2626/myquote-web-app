@@ -1,0 +1,43 @@
+<body>
+    <!-- heading -->
+  <h1>Welcome to MyQuote</h1>
+  <p>Welcome all those who love quotes</p>
+
+  <!-- display messages -->
+  <% flash.each do |key, message| %>
+    <div class="alert alert-<%= key == 'error' ? 'danger' : 'success' %> alert-dismissible fade show" role="alert">
+      <%= message %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% end %>
+
+
+  <!-- recently added quotes section -->
+  <h2>Recently Added Quotes</h2>
+  <hr />
+
+  <% @quotes.each do |quote| %>
+    <div class="card bg-body-tertiary mb-3">
+      <div class="card-body">
+        <!-- display the quote text, truncated to 150 characters -->
+        <h4 class="card-title"><%= truncate(quote.quote, length: 150) %></h4>
+
+        <!--dDisplay comment, philosopher, and creation date -->
+        <p class="card-text">
+          <% if quote.comment.present? %>
+            <%= quote.comment %><br />
+          <% end %>
+          <em>
+            — <%= quote.philosopher.present? ? "#{quote.philosopher.fname} #{quote.philosopher.lname}".strip : "Anonymous" %>
+          </em><br />
+          <small class="text-muted">Added on <%= quote.created_at.strftime("%B %d, %Y") %></small>
+        </p>
+
+        <!-- button linking to the full quote details -->
+        <%= link_to "Read full quote info", quote_path(quote), class: "btn btn-sm btn-primary" %>
+      </div>
+    </div>
+  <% end %>
+
+  <%= yield %>
+</body>

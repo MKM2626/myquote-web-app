@@ -1,0 +1,33 @@
+<div style="padding-top: 10px;">
+  <% if logged_in? && is_administrator? %>
+    <!-- If admin is logged in -->
+    <h3>Update User Details</h3>
+  <% else %>
+    <!-- If normal user is logged in -->
+    <h3>Update Your Details</h3>
+  <% end %>
+
+  <!-- displays user information -->
+  <%= render "form", user: @user %>
+</div>
+
+<!-- delete account option for normal user -->
+<% if logged_in? && !is_administrator? && current_user == @user %>
+  <div style="padding-top: 10px;">
+    <%= button_to "Delete My Account", user_path(@user), method: :delete, data: { confirm: "Are you sure you want to delete your account? This cannot be undone." }, class: "btn btn-danger" %>
+  </div>
+<% end %>
+
+<!-- other admin only controls -->
+<% if logged_in? && is_administrator? %>
+  <div style="padding-top: 10px;">
+    <div class="d-flex gap-2 mt-3">
+      <!-- show user specific details -->
+      <%= link_to "Show this user", @user, class: "btn btn-primary" %>
+      <!-- link back to manage users page -->
+      <%= link_to "Back to users", users_path, class: "btn btn-secondary" %>
+    </div>
+  </div>
+<% end %>
+
+

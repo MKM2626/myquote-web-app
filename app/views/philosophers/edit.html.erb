@@ -1,0 +1,17 @@
+<% content_for :title, "Editing philosopher" %>
+
+<!-- header -->
+<h1>Editing Philosopher</h1>
+
+<!-- form on selected philosopher for editing -->
+<%= render "form", philosopher: @philosopher %>
+
+<br>
+
+<!-- action buttons -->
+<div class="d-flex gap-2 mt-2">
+  <!-- show this philosopher -->
+  <%= link_to "Show this Philosopher", @philosopher, class: "btn btn-primary" %>
+  <!-- back to philosophers -->
+  <%= link_to "Back to Philosophers", philosophers_path, class: "btn btn-secondary" %>
+</div>

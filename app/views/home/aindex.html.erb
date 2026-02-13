@@ -1,0 +1,25 @@
+<!-- display notices as card / block, with close button -->
+<% flash.each do |key, message| %>
+  <%# Map Rails flash types to Bootstrap classes %>
+  <% bootstrap_class = case key.to_sym
+       when :notice then "alert-success"
+       when :alert then "alert-warning"
+       when :error then "alert-danger"
+       else "alert-info"
+     end %>
+
+  <div class="alert <%= bootstrap_class %> alert-dismissible fade show" role="alert">
+    <%= message %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% end %>
+
+<!-- header -->
+<p>Hello <%= session[:fname] %></p>
+<h3>Administrator Landing Page</h3>
+<p>This is where general messages to the account holder would go</p>
+
+<!-- button to account details -->
+<%= link_to "Edit your account details", edit_user_path(session[:user_id]), class: "btn btn-primary" %>
+
+

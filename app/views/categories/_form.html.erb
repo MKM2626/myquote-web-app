@@ -1,0 +1,23 @@
+<%= form_with(model: category, local: true) do |form| %>
+  <!-- display errors -->
+  <% if category.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(category.errors.count, "error") %> prohibited this category from being saved:</h4>
+      <ul>
+        <% category.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- category name -->
+  <div class="mb-3">
+    <%= form.text_field :category, class: "form-control", placeholder: "Enter category name" %>
+  </div>
+
+  <!-- submit button -->
+  <div class="d-flex gap-2">
+    <%= form.submit "Save", class: "btn btn-primary" %>
+  </div>
+<% end %>

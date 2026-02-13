@@ -1,0 +1,28 @@
+<!-- app/views/sessions/new.html.erb -->
+
+<!-- display notices as card / block, with close button -->
+<% if flash[:error] %>
+  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <%= flash[:error] %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% end %>
+
+<!-- page heading -->
+<h2>Sign in</h2>
+
+<!-- login form form -->
+<%= form_tag login_path, method: :post do %>
+    <!-- email -->
+    <div class="form-group" style="padding-bottom: 10px;">
+        <%= text_field_tag :email, nil, required: true, placeholder: 'Email Address', class: 'form-control' %>
+    </div>
+    <!-- password -->
+    <div class="form-group" style="padding-bottom: 10px;">
+        <%= password_field_tag :password, nil, required: true, placeholder: 'Password', class: 'form-control' %>
+    </div>
+    <div>
+        <!-- submit button -->
+        <%= submit_tag 'Login', class: 'btn btn-primary' %>
+    </div>
+<% end %>

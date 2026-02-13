@@ -1,0 +1,36 @@
+<!-- display notices as card / block, with close button -->
+<% flash.each do |key, message| %>
+  <%# Map Rails flash types to Bootstrap classes %>
+  <% bootstrap_class = case key.to_sym
+       when :notice then "alert-success"
+       when :alert then "alert-warning"
+       when :error then "alert-danger"
+       else "alert-info"
+     end %>
+
+  <div class="alert <%= bootstrap_class %> alert-dismissible fade show" role="alert">
+    <%= message %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% end %>
+
+<!-- show quote -->
+<%= render @quote %>
+
+<!-- buttons -->
+<div class="d-flex gap-2 mt-3">
+  <% if @quote.user == current_user || is_administrator? %>
+    <!-- only shows the Edit/Delete if the logged in user owns the quote -->
+    <%= link_to "Edit", edit_quote_path(@quote), class: "btn btn-warning" %>
+    <%= button_to "Delete", @quote, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
+  <% end %>
+
+  <!-- back to last page -->
+  <% if logged_in? %>
+    <%= link_to "Back To Your Quotes", your_quotes_path(@quote), class: "btn btn-secondary" %>
+    <%= link_to "Back To Quotes", quotes_path(@quote), class: "btn btn-secondary" %>
+    <%= link_to "Back To Search", search_path, class: "btn btn-secondary" %>
+  <% else %>
+    <%= button_tag "Back", type: "button", class: "btn btn-secondary", onclick: "history.back();" %>
+  <% end %>
+</div>

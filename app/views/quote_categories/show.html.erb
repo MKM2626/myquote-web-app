@@ -1,0 +1,19 @@
+<!-- display any notices, in card block -->
+<% if notice %>
+  <p class="alert alert-success"><%= notice %></p>
+<% end %>
+
+<!-- show quote category details -->
+<%= render @quote_category %>
+
+<!-- action buttons -->
+<div class="d-flex gap-2 mt-3">
+  <!-- edit this quote category as a button -->
+  <%= link_to "Edit this quote category", edit_quote_category_path(@quote_category), class: "btn btn-warning" %>
+
+  <!-- go back to all quote categories list as a button -->
+  <%= link_to "Back to quote categories", quote_categories_path, class: "btn btn-secondary" %>
+
+  <!-- delete the quote category -->
+  <%= button_to "Delete this quote category", @quote_category, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
+</div>

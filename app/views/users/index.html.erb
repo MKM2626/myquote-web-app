@@ -1,0 +1,30 @@
+<!-- Display any flash notice messages in green -->
+<% if notice %>
+  <p class="alert alert-success"><%= notice %></p>
+<% end %>
+
+<!-- Heading -->
+<h3>Manage Users</h3>
+
+<!-- List all users -->
+<div id="users">
+  <!-- loop through all users -->
+  <% @users.each do |user| %>
+    <!-- card format -->
+    <div class="user card mb-4">
+      <div class="card-body">
+        <!-- user details -->
+        <p class="card-text"><span style="font-weight: 600;">First Name:</span> <%= user.fname %></p>
+        <p class="card-text"><span style="font-weight: 600;">Last Name:</span> <%= user.lname %></p>
+        <p class="card-text"><span style="font-weight: 600;">Email:</span> <%= user.email %></p>
+        <p class="card-text"><span style="font-weight: 600;">Status:</span> <%= user.status %></p>
+        
+        <!-- link back to the manage users page (show) -->
+        <a href="<%= user_path(user) %>" class="btn btn-primary">Manage User</a>
+      </div>
+      </div>
+    <% end %>
+</div>
+
+<!-- link to add new user -->
+<%= link_to "Add New User", new_user_path, class: "btn btn-success mt-3" %>

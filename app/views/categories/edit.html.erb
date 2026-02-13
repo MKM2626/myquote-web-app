@@ -1,0 +1,19 @@
+<% content_for :title, "Editing category" %>
+
+<!-- header -->
+<h1>Editing category</h1>
+
+<!-- edit for specific category -->
+<%= render "form", category: @category %>
+
+<br>
+
+<!-- action buttons -->
+<div class="d-flex gap-2 mt-3">
+  <!-- show this category -->
+  <%= link_to "Show this category", @category, class: "btn btn-primary" %>
+
+  <!-- back to category list -->
+  <%= link_to "Back to categories", categories_path, class: "btn btn-secondary" %>
+</div>
+

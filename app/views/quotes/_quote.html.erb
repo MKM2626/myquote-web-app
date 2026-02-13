@@ -1,0 +1,56 @@
+<!-- show quote in card like display -->
+<div id="<%= dom_id quote %>" class="card mb-3">
+  <div class="card-body">
+    <p>
+      <!-- quote text -->
+      <strong>Quote:</strong>
+      <%= quote.quote %>
+    </p>
+
+    <!-- option comment, displayed if present -->
+    <% if quote.comment.present? %>
+      <p>
+        <strong>Comment:</strong>
+        <%= quote.comment %>
+      </p>
+    <% end %>
+
+    <!-- option publication, show if present -->
+    <% if quote.publication.present? %>
+      <p>
+        <strong>Publication:</strong>
+        <%= quote.publication %>
+      </p>
+    <% end %>
+
+    <!-- visibility status, show as public or private -->
+    <p>
+      <strong>Visibility:</strong>
+      <%= quote.visibility ? "Public" : "Private" %>
+    </p>
+
+    <!-- quote owner -->
+    <p>
+      <strong>User:</strong>
+      <%= quote.user.fname %> <%= quote.user.lname %>
+    </p>
+
+    <!-- philosopher first and last name if present, otherwise anonymous -->
+    <p>
+      <strong>Philosopher:</strong>
+      <%= quote.philosopher.present? ? "#{quote.philosopher.fname} #{quote.philosopher.lname}" : "Anonymous" %>
+    </p>
+
+    <!-- quotes associated categories -->
+    <p>
+      <strong>Categories:</strong><br>
+      <% if quote.categories.any? %>
+        <% quote.categories.each do |category| %>
+          <%= category.category %><br>
+        <% end %>
+      <% else %>
+        None
+      <% end %>
+    </p>
+  </div>
+</div>

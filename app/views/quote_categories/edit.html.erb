@@ -1,0 +1,15 @@
+<% content_for :title, "Editing Quote Category" %>
+
+<!-- header -->
+<h1>Editing Quote Category</h1>
+
+<!-- form for this quote category -->
+<%= render "form", quote_category: @quote_category %>
+
+<br>
+
+<!-- action buttons -->
+<div class="d-flex gap-2">
+  <%= link_to "Show this Quote Category", quote_category_path(@quote_category), class: "btn btn-primary" %>
+  <%= link_to "Back to Quote Categories", quote_categories_path, class: "btn btn-secondary" %>
+</div>

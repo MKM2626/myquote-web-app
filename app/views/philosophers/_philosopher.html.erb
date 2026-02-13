@@ -1,0 +1,17 @@
+<!-- single philosopher card -->
+<div class="card mb-3" id="<%= dom_id philosopher %>">
+  <div class="card-body">
+    <p class="card-text">
+      <!-- first name or unknown -->
+      <strong>First_name:</strong> <%= philosopher.fname.present? ? philosopher.fname : "Unknown" %><br>
+      <!-- last name or unknow -->
+      <strong>Last_name:</strong> <%= philosopher.lname.present? ? philosopher.lname : "Unknown" %><br>
+      <!-- birth date or unknown -->
+      <strong>Birth:</strong> <%= philosopher.birth.present? ? philosopher.birth : "Unknown" %><br>
+      <!-- death date or unknown -->
+      <strong>Death:</strong> <%= philosopher.death.present? ? philosopher.death : "Unknown" %><br>
+      <!-- bio or message saying no biography available -->
+      <strong>Bio:</strong> <%= philosopher.bio.present? ? philosopher.bio : "No biography available." %>
+    </p>
+  </div>
+</div>

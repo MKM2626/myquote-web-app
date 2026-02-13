@@ -1,0 +1,24 @@
+<!-- Card wrapper for a single quote category -->
+<div id="<%= dom_id quote_category %>" class="card mb-3">
+  <div class="card-body">
+
+    <!-- Category details -->
+    <p>
+      <strong>Category ID:</strong> <%= quote_category.category_id %><br>
+      <strong>Category Name:</strong> <%= quote_category.category&.category || "N/A" %>
+    </p>
+
+    <!-- Quote details -->
+    <p>
+      <strong>Quote ID:</strong> <%= quote_category.quote_id %><br>
+      <strong>Quote Text:</strong> <%= quote_category.quote&.quote || "N/A" %>
+    </p>
+
+    <!-- User details (owner of the quote) -->
+    <p>
+      <strong>User ID:</strong> <%= quote_category.quote&.user&.id || "N/A" %><br>
+      <strong>User Name:</strong> <%= quote_category.quote&.user.present? ? "#{quote_category.quote.user.fname} #{quote_category.quote.user.lname}" : "N/A" %>
+    </p>
+
+  </div>
+</div>

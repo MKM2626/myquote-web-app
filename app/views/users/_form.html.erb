@@ -1,0 +1,86 @@
+<%= form_with(model: user) do |form| %>
+  <!-- error message -->
+  <% if user.errors.any? %>
+    <!-- error message -->
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <h4 class="alert-heading">
+        <%= pluralize(user.errors.count, "error") %> prohibited this user from being saved:
+      </h4>
+      <ul class="mb-0">
+        <% user.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  <% end %>
+
+  <!-- first name -->
+  <div class="form-group" style="padding-bottom: 10px;">
+    <%= form.text_field :fname, placeholder: 'First Name', class: 'form-control', readonly: (logged_in? && is_administrator? && !user.new_record?) %>
+  </div>
+
+  <!-- last name -->
+  <div class="form-group" style="padding-bottom: 10px;">
+    <%= form.text_field :lname, placeholder: 'Last Name', class: 'form-control', readonly: (logged_in? && is_administrator? && !user.new_record?) %>
+  </div>
+
+  <!-- email -->
+  <div class="form-group" style="padding-bottom: 10px;">
+    <%= form.text_field :email, placeholder: 'Email Address', class: 'form-control', readonly: (logged_in? && is_administrator? && !user.new_record?) %>
+  </div>
+
+  <!-- password -->
+  <div class="form-group" style="padding-bottom: 10px;">
+    <%= form.password_field :password, placeholder: user.password_digest.present? ? 'Password set' : 'Choose a strong password', class: 'form-control', readonly: (logged_in? && is_administrator? && !user.new_record?) %>
+  </div>
+
+  <!-- makes sure only an admin can see/use the admin role checkbox -->
+  <div class="form-group" style="padding-bottom: 10px;">
+    <% if logged_in? && is_administrator? %>
+      <!-- only admins can access -->
+      <%= form.label :is_admin do %>
+        Admin Role
+      <%= form.check_box :is_admin %>
+      <% end %>
+    <% else %>
+      <!-- non.admins default value -->
+      <%= form.hidden_field :is_admin, value: false %>
+    <% end %>
+  </div>
+
+  <!-- makes sure only an admin can see/use the status field -->
+  <div class="form-group" style="padding-bottom: 10px;">
+    <% if logged_in? && is_administrator? %>
+      <!-- admin can choose status -->
+      <%= form.select :status, ['Active', 'Suspended', 'Banned'], {}, class: 'form-control' %>
+    <% elsif logged_in? && !is_administrator? %>
+      <!-- non admin can not change status, keeps it hidden -->
+      <%= form.hidden_field :status %>
+    <% else %>
+      <!-- new sign up defaults to Active -->
+      <%= form.hidden_field :status, value: "Active" %>
+    <% end %>
+  </div>
+
+  <!-- submit button logic -->
+
+  <div class="d-flex gap-2 mt-2">
+    <% if logged_in? && is_administrator? && user.new_record? %>
+      <%= form.submit 'Submit', class: 'btn btn-primary' %>
+    <% elsif logged_in? %>
+      <%= form.submit 'Update', class: 'btn btn-primary' %>
+    <% else %>
+      <%= form.submit 'Submit', class: 'btn btn-primary' %>
+    <% end %>
+    
+    <!-- don't show back button if admin -->
+    <% if !is_administrator? %>
+      <%= button_tag "Back", type: "button", class: "btn btn-secondary", onclick: "history.back();" %>
+    <% end %>
+  </div>
+<% end %>
+
+
+
+

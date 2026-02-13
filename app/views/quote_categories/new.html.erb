@@ -1,0 +1,12 @@
+<% content_for :title, "New quote category" %>
+
+<!-- header -->
+<h1>New quote category</h1>
+
+<!-- add quote category -->
+<%= render "form", quote_category: @quote_category %>
+
+<br>
+
+<!-- back button -->
+<%= link_to "Back to Quote Categories", quote_categories_path, class: "btn btn-secondary" %>

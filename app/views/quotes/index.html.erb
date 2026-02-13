@@ -1,0 +1,41 @@
+<!-- page to show list of all latest quotes -->
+
+<!-- header -->
+<h3>Latest Quotes</h3>
+<hr />
+
+<!-- loop through each quote -->
+<% @quotes.each do |quote| %>
+  <div class="card bg-body-tertiary mb-3">
+    <div class="card-body">
+      <!-- quote text, tuncated to shorten it to fit -->
+      <h4 class="card-title">"<%= truncate(quote.quote, length: 150) %>"</h4>
+
+      <!-- comment, philosopher, and created date -->
+      <p class="card-text">
+        <!-- option comment can be present -->
+        <% if quote.comment.present? %>
+          <em>Comment: <%= quote.comment %></em><br />
+        <% end %>
+
+        <!-- philosopher first and last name, if not preset display anonymous -->
+        <em>— <%= quote.philosopher.present? ? "#{quote.philosopher.fname} #{quote.philosopher.lname}".strip : "Anonymous" %></em><br />
+        
+        <!-- display date quote was added -->
+        <small class="text-muted">Added on <%= quote.created_at.strftime("%B %d, %Y") %></small>
+      </p>
+
+      <!-- action buttons -->
+      <div class="d-flex gap-2 mt-2">
+        <!-- view full quote -->
+        <%= link_to "Read full quote", quote_path(quote), class: "btn btn-primary btn-sm" %>
+
+        <!-- only shows edit/delete if the current user owns the quote -->
+        <% if quote.user == current_user || is_administrator?%>
+          <%= link_to "Edit", edit_quote_path(quote), class: "btn btn-warning btn-sm" %>
+          <%= button_to "Delete", quote, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger btn-sm" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,46 @@
+<%= form_with(model: philosopher, local: true) do |form| %>
+  <!-- Display errors -->
+  <% if philosopher.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(philosopher.errors.count, "error") %> prohibited this philosopher from being saved:</h4>
+      <ul>
+        <% philosopher.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- first name -->
+  <div class="mb-3">
+    <%= form.text_field :fname, class: "form-control", placeholder: "Enter first name" %>
+  </div>
+
+  <!-- last name -->
+  <div class="mb-3">
+    <%= form.text_field :lname, class: "form-control", placeholder: "Enter last name" %>
+  </div>
+
+  <!-- birth date -->
+  <div class="mb-3">
+    <%= form.label :birth, "Birth Date", class: "form-label" %>
+    <%= form.date_field :birth, class: "form-control" %>
+  </div>
+
+  <!-- death date -->
+  <div class="mb-3">
+    <%= form.label :death, "Death Date", class: "form-label" %>
+    <%= form.date_field :death, class: "form-control" %>
+  </div>
+
+  <!-- biography -->
+  <div class="mb-3">
+    <%= form.label :bio, "Biography", class: "form-label" %>
+    <%= form.text_area :bio, class: "form-control", rows: 5, placeholder: "Write a brief biography" %>
+  </div>
+
+  <!-- submit button -->
+  <div class="d-flex gap-2">
+    <%= form.submit "Save", class: "btn btn-primary" %>
+  </div>
+<% end %>

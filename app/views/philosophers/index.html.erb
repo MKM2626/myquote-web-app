@@ -1,0 +1,67 @@
+<% content_for :title, "Philosophers" %>
+
+<!-- display notices, in card block -->
+<% if notice %>
+  <p class="alert alert-success"><%= notice %></p>
+<% end %>
+
+<!-- header -->
+<h1>Philosophers</h1>
+
+<!-- search form -->
+<%= form_tag philosophers_path, method: :get, class: "mb-3" do %>
+  <div class="row g-2">
+    <div class="col-md-10">
+      <%= text_field_tag :keyword_query, params[:keyword_query], placeholder: "Search by first or last name", class: "form-control" %>
+    </div>
+    <div class="col-md-2">
+      <%= submit_tag "Search", class: "btn btn-primary w-100" %>
+    </div>
+  </div>
+<% end %>
+
+<hr />
+
+<!-- list of philosophers -->
+<div id="philosophers">
+  <% @philosophers.each do |philosopher| %>
+    <div class="card bg-body-tertiary mb-3">
+      <div class="card-body">
+        <h4 class="card-title">
+          <!-- philosopher name -->
+          <%= [philosopher.fname, philosopher.lname].compact.join(' ') %>
+        </h4>
+
+        <!-- philosopher details -->
+        <p class="card-text">
+          <% if philosopher.birth.present? %>
+            <strong>Birth:</strong> <%= philosopher.birth %><br>
+          <% end %>
+          <% if philosopher.death.present? %>
+            <strong>Death:</strong> <%= philosopher.death %><br>
+          <% end %>
+          <% if philosopher.bio.present? %>
+            <strong>Bio:</strong> <%= philosopher.bio %>
+          <% end %>
+        </p>
+
+        <!-- action buttons -->
+        <div class="d-flex gap-2 mt-2">
+          <!-- show philosopher -->
+          <%= link_to "Show", philosopher_path(philosopher), class: "btn btn-primary btn-sm" %>
+          
+          <% if logged_in? && is_administrator? %>
+            <!-- edit -->
+            <%= link_to "Edit", edit_philosopher_path(philosopher), class: "btn btn-warning btn-sm" %>
+            <!-- back --> 
+            <%= button_to "Delete", philosopher, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger btn-sm" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<% if logged_in? && is_administrator? %>
+  <%= link_to "New philosopher", new_philosopher_path, class: "btn btn-success mt-3" %>
+<% end %>

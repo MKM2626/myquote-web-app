@@ -1,0 +1,50 @@
+<!-- display notices -->
+<% if notice %>
+  <p class="alert alert-success"><%= notice %></p>
+<% end %>
+
+<% content_for :title, "Quote categories" %>
+
+<h1>Quote Categories</h1>
+
+<!-- container for all quote categories -->
+<div id="quote_categories" class="d-flex flex-column gap-3">
+  <% @quote_categories.each do |quote_category| %>
+    <div class="card">
+      <div class="card-body">
+        <!-- category info -->
+        <h5 class="card-title">Category</h5>
+        <p class="card-text">
+          <strong>Category ID:</strong> <%= quote_category.category&.id || "N/A" %><br>
+          <strong>Category Name:</strong> <%= quote_category.category&.category || "N/A" %>
+        </p>
+
+        <!-- quote info -->
+        <h5 class="card-title">Quote</h5>
+        <p class="card-text">
+          <strong>Quote ID:</strong> <%= quote_category.quote&.id || "N/A" %><br>
+          <strong>Quote Text:</strong> <%= quote_category.quote&.quote || "N/A" %>
+        </p>
+
+        <!-- user info -->
+        <h5 class="card-title">User</h5>
+        <p class="card-text">
+          <strong>User ID:</strong> <%= quote_category.quote&.user&.id || "N/A" %><br>
+          <strong>User Name:</strong> <%= quote_category.quote&.user.present? ? "#{quote_category.quote.user.fname} #{quote_category.quote.user.lname}" : "N/A" %>
+        </p>
+
+        <!-- action buttons -->
+        <div class="d-flex gap-2">
+          <%= link_to "Show", quote_category_path(quote_category), class: "btn btn-primary" %>
+          <%= link_to "Edit", edit_quote_category_path(quote_category), class: "btn btn-warning" %>
+          <%= link_to "Delete", quote_category_path(quote_category), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<!-- new quote category button -->
+<div class="mt-3">
+  <%= link_to "New Quote Category", new_quote_category_path, class: "btn btn-success" %>
+</div>
